@@ -1,0 +1,376 @@
+/* Две палитры через переменные.
+   По умолчанию действует светлая (:root). При наведении на портрет скрипт ставит
+   классу body значение atomic, и включается палитра Atomic Heart: чёрный, серебро, красный. */
+:root {
+  --bg: #dde5df;
+  --panel: #f5f1e3;
+  --field: #ffffff;
+  --text: #1c2a2d;
+  --heading: #1c2a2d;
+  --line: #1c2a2d;
+  --shadow: #163d40;
+  --btn-line: #1c2a2d;
+  --btn-shadow: #1c2a2d;
+  --accent: #2b6464;
+  --accent-hover: #163d40;
+  --header-bg: #163d40;
+  --header-text: #ffffff;
+  --header-line: #e9b33c;
+  --muted: #4d5d60;
+  --tag: #1c2a2d;
+  --tag-text: #f5f1e3;
+  --bubble-bg: #f5f1e3;
+  --bubble-line: #2b6464;
+  --bubble-shadow: #163d40;
+  --full: #b93b2a;
+  --ghost-bg: #ffffff;
+  --ghost-hover: #e9b33c;
+  --danger-bg: #ffffff;
+  --danger-hover: #b93b2a;
+  --gauge-bg: #ffffff;
+  --gauge-a: #2b6464;
+  --gauge-b: #163d40;
+  --gauge-full-a: #b93b2a;
+  --gauge-full-b: #8a2a1d;
+  --cargo-bg: #ffffff;
+  --focus: #e9b33c;
+  --alert-bg: #b93b2a;
+  --alert-text: #ffffff;
+  --portrait-bg: #e9b33c;
+  --portrait-line: #1c2a2d;
+  --portrait-glow: #e9b33c;
+}
+
+body.atomic {
+  --bg: radial-gradient(circle at top, #1b1c20 0%, #0c0c0e 70%);
+  --panel: #16171a;
+  --field: #22232a;
+  --text: #d6d9de;
+  --heading: #ffffff;
+  --line: #8d939c;
+  --shadow: #000000;
+  --btn-line: #000000;
+  --btn-shadow: #000000;
+  --accent: #c4161c;
+  --accent-hover: #6e0d11;
+  --header-bg: #000000;
+  --header-text: #ffffff;
+  --header-line: #c4161c;
+  --muted: #8d939c;
+  --tag: #c4161c;
+  --tag-text: #ffffff;
+  --bubble-bg: #000000;
+  --bubble-line: #c4161c;
+  --bubble-shadow: #6e0d11;
+  --full: #c4161c;
+  --ghost-bg: #22232a;
+  --ghost-hover: #3a3b42;
+  --danger-bg: #000000;
+  --danger-hover: #c4161c;
+  --gauge-bg: #000000;
+  --gauge-a: #8d939c;
+  --gauge-b: #5b6068;
+  --gauge-full-a: #c4161c;
+  --gauge-full-b: #6e0d11;
+  --cargo-bg: #0f1013;
+  --focus: #c4161c;
+  --alert-bg: #c4161c;
+  --alert-text: #ffffff;
+  --portrait-bg: #6e0d11;
+  --portrait-line: #8d939c;
+  --portrait-glow: #c4161c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.4 "Roboto Condensed", system-ui, sans-serif;
+  transition: background .4s ease, color .4s ease;
+}
+
+/* ---------- шапка ---------- */
+header {
+  background: var(--header-bg);
+  color: var(--header-text);
+  border-bottom: 6px solid var(--header-line);
+  padding: 18px 16px;
+  transition: background-color .4s ease, border-color .4s ease;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.portrait {
+  position: relative;
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid var(--portrait-line);
+  overflow: hidden;
+  background: var(--portrait-bg);
+  transition: border-color .4s ease, box-shadow .4s ease, background-color .4s ease;
+}
+
+.portrait.show-photo {
+  border-color: var(--portrait-glow);
+  box-shadow: 0 0 0 3px #000, 0 0 18px var(--portrait-glow);
+}
+
+.portrait > #portrait { width: 100%; height: 100%; }
+
+.portrait svg,
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.portrait-hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+.portrait.show-photo .portrait-hover { opacity: 1; }
+
+h1 { margin: 0; font: 500 28px Oswald, sans-serif; color: var(--header-text); }
+header p { margin: 2px 0 0; opacity: .75; font-size: 15px; }
+
+.titles { flex: 1; min-width: 0; }
+
+.bubble {
+  display: inline-block;
+  margin: 10px 0 0;
+  padding: 6px 12px;
+  background: var(--bubble-bg);
+  color: var(--text);
+  border: 2px solid var(--bubble-line);
+  box-shadow: 3px 3px 0 var(--bubble-shadow);
+  font-size: 15px;
+}
+
+/* ---------- структура ---------- */
+main {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: grid;
+  gap: 22px;
+}
+
+h2 { margin: 0 0 12px; font: 500 22px Oswald, sans-serif; color: var(--heading); }
+h3 { margin: 0; font: 500 18px Oswald, sans-serif; color: var(--heading); }
+
+#trips { display: grid; gap: 22px; }
+
+.panel,
+.trip {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  box-shadow: 5px 5px 0 var(--shadow);
+  padding: 18px;
+}
+
+/* ---------- сводка ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.stat {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  box-shadow: 4px 4px 0 var(--shadow);
+  padding: 12px;
+}
+
+.stat b { display: block; font: 500 28px Oswald, sans-serif; color: var(--heading); }
+.stat span { font-size: 14px; }
+
+/* ---------- формы ---------- */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 200px;
+  font-size: 14px;
+}
+
+input,
+select {
+  font: inherit;
+  color: var(--text);
+  background: var(--field);
+  border: 2px solid var(--line);
+  padding: 7px 10px;
+  min-width: 0;
+}
+
+label input,
+label select { width: 100%; }
+
+.addCargo label:nth-child(2) { flex: 0 0 120px; }
+.toolbar { margin-bottom: 16px; align-items: flex-end; }
+.toolbar label { flex: 0 1 260px; }
+
+button {
+  font: 500 16px Oswald, sans-serif;
+  color: #ffffff;
+  background: var(--accent);
+  border: 2px solid var(--btn-line);
+  box-shadow: 3px 3px 0 var(--btn-shadow);
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+button:hover { background: var(--accent-hover); }
+button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--btn-shadow); }
+
+button.ghost {
+  background: var(--ghost-bg);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+button.ghost:hover { background: var(--ghost-hover); color: var(--text); }
+
+button.danger {
+  background: var(--danger-bg);
+  color: var(--full);
+  border-color: var(--full);
+}
+
+button.danger:hover { background: var(--danger-hover); color: #ffffff; }
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- карточка рейса ---------- */
+.trip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.tag {
+  background: var(--tag);
+  color: var(--tag-text);
+  border: 2px solid var(--line);
+  padding: 0 6px;
+  margin-right: 4px;
+  font-size: 14px;
+}
+
+.trip.full {
+  border-color: var(--full);
+  box-shadow: 5px 5px 0 var(--full);
+}
+
+.tripEdit {
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 2px dotted var(--line);
+}
+
+.gauge {
+  height: 20px;
+  border: 2px solid var(--line);
+  background: var(--gauge-bg);
+  margin-bottom: 6px;
+}
+
+.gauge div {
+  height: 100%;
+  background: repeating-linear-gradient(-45deg, var(--gauge-a) 0 8px, var(--gauge-b) 8px 16px);
+}
+
+.trip.full .gauge div {
+  background: repeating-linear-gradient(-45deg, var(--gauge-full-a) 0 8px, var(--gauge-full-b) 8px 16px);
+}
+
+.meter { margin: 0 0 14px; font-size: 14px; }
+
+/* ---------- грузы ---------- */
+.cargo-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.cargo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  background: var(--cargo-bg);
+  border: 2px dashed var(--line);
+  padding: 8px;
+}
+
+.cname { flex: 1 1 180px; }
+.csize { flex: 0 0 80px; }
+
+.transfer {
+  display: flex;
+  gap: 8px;
+  flex: 1 1 100%;
+}
+
+.transfer select { flex: 1; }
+
+.empty { color: var(--muted); font-style: italic; padding: 6px 0; }
+
+/* ---------- предупреждение ---------- */
+.alert {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  max-width: 92vw;
+  background: var(--alert-bg);
+  color: var(--alert-text);
+  border: 3px solid var(--btn-line);
+  box-shadow: 5px 5px 0 var(--btn-shadow);
+  padding: 12px 18px;
+  font: 500 18px Oswald, sans-serif;
+  z-index: 10;
+}
+
+.hidden { display: none; }
+
+@media (max-width: 600px) {
+  h1 { font-size: 22px; }
+  .csize { flex-basis: 70px; }
+  .logo { flex-direction: column; text-align: center; }
+  .portrait { width: 80px; height: 80px; }
+  .bubble { margin-top: 8px; }
+}
